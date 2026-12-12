@@ -1,0 +1,4 @@
+{
+  "skills": ["../.ai/skills"],
+  "prompts": ["../.ai/prompts"]
+}

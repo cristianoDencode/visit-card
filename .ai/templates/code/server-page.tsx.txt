@@ -1,0 +1,25 @@
+// src/app/c/[slug]/page.tsx  (exemplo de Server Component com params + dados do banco)
+import { notFound } from "next/navigation";
+import { getPublicCardBySlug } from "@/server/repositories/profiles";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const card = await getPublicCardBySlug(slug);
+  return { title: card ? `${card.displayName} — Cartão` : "Cartão não encontrado" };
+}
+
+export default async function PublicCardPage({ params }: Props) {
+  const { slug } = await params;
+  const card = await getPublicCardBySlug(slug);
+  if (!card) notFound();
+
+  return (
+    <main className="mx-auto w-full max-w-md px-4 py-8">
+      <h1 className="text-2xl font-bold">{card.displayName}</h1>
+      {card.headline && <p className="text-gray-600">{card.headline}</p>}
+      {/* botões aqui */}
+    </main>
+  );
+}

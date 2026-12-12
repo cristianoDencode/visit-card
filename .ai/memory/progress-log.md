@@ -1,0 +1,96 @@
+# Log de progresso
+
+- 2026-12-11 17:53 START T-001 Criar o app Next.js na raiz do projeto
+- 2026-12-11 18:12 DONE T-001 Criar o app Next.js na raiz do projeto
+- 2026-12-11 18:14 START T-002 Instalar dependências e ajustar scripts, tsconfig e eslint
+- 2026-12-11 18:25 DONE T-002 Instalar dependências e ajustar scripts, tsconfig e eslint
+- 2026-12-11 18:27 START T-003 Configurar Vitest, .env.example e pasta data
+- 2026-12-11 18:35 DONE T-003 Configurar Vitest, .env.example e pasta data
+- 2026-12-11 18:48 START T-101 Criar migration inicial do banco
+- 2026-12-11 19:05 DONE T-101 Criar migration inicial do banco
+- 2026-12-11 20:23 START T-102 Script de migração (npm run db:migrate)
+- 2026-12-11 20:40 DONE T-102 Script de migração (npm run db:migrate)
+- 2026-12-11 20:42 START T-103 Cliente do banco (src/server/db.ts)
+- 2026-12-11 20:52 DONE T-103 Cliente do banco (src/server/db.ts)
+- 2026-12-11 20:53 START T-201 Tipos do domínio, helpers HTTP e URL do app
+- 2026-12-11 21:06 DONE T-201 Tipos do domínio, helpers HTTP e URL do app
+- 2026-12-11 21:08 START T-104 Repositório de usuários
+- 2026-12-11 21:24 DONE T-104 Repositório de usuários
+- 2026-12-11 21:27 START T-202 Função slugify com testes
+- 2026-12-11 21:36 DONE T-202 Função slugify com testes
+- 2026-12-11 21:37 START T-105 Repositório de perfis
+- 2026-12-11 21:45 DONE T-105 Repositório de perfis
+- 2026-12-11 21:45 START T-106 Repositório de itens de contato
+- 2026-12-11 21:54 DONE T-106 Repositório de itens de contato
+- 2026-12-11 21:57 START T-107 Consulta do cartão público por slug
+- 2026-12-11 22:03 DONE T-107 Consulta do cartão público por slug
+- 2026-12-11 22:06 START T-203 Normalizar, validar e formatar telefone
+- 2026-12-11 22:17 DONE T-203 Normalizar, validar e formatar telefone
+- 2026-12-11 22:18 START T-204 Catálogo de tipos de contato (labels, normalização, links)
+- 2026-12-11 22:33 DONE T-204 Catálogo de tipos de contato (labels, normalização, links)
+- 2026-12-11 22:35 START T-205 Schemas zod de validação da API
+- 2026-12-11 23:12 DONE T-205 Schemas zod de validação da API
+- 2026-12-11 23:14 START T-206 Gerador de vCard com testes
+- 2026-12-11 23:32 DONE T-206 Gerador de vCard com testes
+- 2026-12-11 23:36 START T-301 Hash de senha e sessão JWT em cookie
+- 2026-12-11 23:44 DONE T-301 Hash de senha e sessão JWT em cookie
+- 2026-12-11 23:46 START T-302 requireUser (usuário logado atual)
+- 2026-12-11 23:57 DONE T-302 requireUser (usuário logado atual)
+- 2026-12-11 23:58 START T-303 POST /api/auth/register
+- 2026-12-12 00:35 DONE T-303 POST /api/auth/register
+- 2026-12-12 00:37 START T-304 POST /api/auth/login
+- 2026-12-12 00:56 DONE T-304 POST /api/auth/login
+- 2026-12-12 00:59 START T-305 POST /api/auth/logout e GET /api/auth/me
+- 2026-12-12 01:15 DONE T-305 POST /api/auth/logout e GET /api/auth/me
+- 2026-12-12 01:16 START T-401 GET e PUT /api/profile
+- 2026-12-12 01:38 DONE T-401 GET e PUT /api/profile
+- 2026-12-12 08:11 START T-402 GET e POST /api/contacts
+- 2026-12-12 08:25 DONE T-402 GET e POST /api/contacts
+- 2026-12-12 08:27 START T-403 PATCH e DELETE /api/contacts/[id]
+- 2026-12-12 08:45 DONE T-403 PATCH e DELETE /api/contacts/[id]
+- 2026-12-12 08:46 START T-404 PUT /api/contacts/reorder
+- 2026-12-12 09:00 DONE T-404 PUT /api/contacts/reorder
+- 2026-12-12 09:03 START T-405 GET /api/public/[slug]
+- 2026-12-12 09:35 DONE T-405 GET /api/public/[slug]
+- 2026-12-12 09:38 START T-406 GET /api/vcard/[slug] (baixar contato)
+- 2026-12-12 10:15 DONE T-406 GET /api/vcard/[slug] (baixar contato)
+- 2026-12-12 10:20 START T-407 GET /api/qr/[slug] (imagem do QR code)
+- 2026-12-12 10:35 DONE T-407 GET /api/qr/[slug] (imagem do QR code)
+- 2026-12-12 11:02 START T-501 Layout base, componentes UI e landing page
+- 2026-12-12 11:18 DONE T-501 Layout base, componentes UI e landing page
+- 2026-12-12 11:28 START T-502 Páginas de login e cadastro
+- 2026-12-12 11:52 DONE T-502 Páginas de login e cadastro
+- 2026-12-12 12:01 START T-503 Layout protegido do dashboard com navegação e sair
+- 2026-12-12 12:22 DONE T-503 Layout protegido do dashboard com navegação e sair
+- 2026-12-12 13:00 START T-504 Tela de perfil (nome, título, link)
+- 2026-12-12 13:24 DONE T-504 Tela de perfil (nome, título, link)
+- 2026-12-12 13:27 START T-505 Tela de contatos - listar e adicionar
+- 2026-12-12 13:45 DONE T-505 Tela de contatos - listar e adicionar
+- 2026-12-12 13:47 START T-506 Contatos - editar, apagar e mudar ordem
+- 2026-12-12 14:02 DONE T-506 Contatos - editar, apagar e mudar ordem
+- 2026-12-12 14:06 START T-507 Tela Compartilhar (QR code, copiar, compartilhar, baixar)
+- 2026-12-12 14:35 DONE T-507 Tela Compartilhar (QR code, copiar, compartilhar, baixar)
+- 2026-12-12 15:15 START T-508 Página pública do cartão /c/[slug]
+- 2026-12-12 15:37 DONE T-508 Página pública do cartão /c/[slug]
+- 2026-12-12 15:52 START T-601 Ícones do app (SVG + PNGs gerados)
+- 2026-12-12 15:59 DONE T-601 Ícones do app (SVG + PNGs gerados)
+- 2026-12-12 16:03 START T-602 Manifest PWA e metadados de app
+- 2026-12-12 16:19 DONE T-602 Manifest PWA e metadados de app
+- 2026-12-12 16:21 START T-603 Service worker, página offline e registro
+- 2026-12-12 16:33 DONE T-603 Service worker, página offline e registro
+- 2026-12-12 16:36 START T-604 Botão "Instalar app" e dica para iPhone
+- 2026-12-12 16:52 DONE T-604 Botão "Instalar app" e dica para iPhone
+- 2026-12-12 16:53 START T-701 README do projeto (rodar local e deploy)
+- 2026-12-12 17:20 DONE T-701 README do projeto (rodar local e deploy)
+- 2026-12-12 17:26 START T-702 Build de produção limpo
+- 2026-12-12 17:41 DONE T-702 Build de produção limpo
+- 2026-12-12 17:43 START T-801 Smoke test da API (scripts/smoke.mjs)
+- 2026-12-12 17:57 DONE T-801 Smoke test da API (scripts/smoke.mjs)
+- 2026-12-12 17:59 START T-802 Revisão de segurança e qualidade
+- 2026-12-12 18:31 DONE T-802 Revisão de segurança e qualidade
+- 2026-12-12 18:36 START T-803 Checklist de teste manual no celular
+- 2026-12-12 19:36 DONE T-803 Checklist de teste manual no celular
+- 2026-12-12 20:14 START T-901 Logout deve revogar JWT sessions (denylist in DB)
+- 2026-12-12 20:31 DONE T-901 Logout deve revogar JWT sessions (denylist in DB)
+- 2026-12-12 22:37 START T-902 Rate limit login/register (brute force)
+- 2026-12-12 22:57 DONE T-902 Rate limit login/register (brute force)

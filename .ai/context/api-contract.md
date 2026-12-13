@@ -46,3 +46,21 @@ Base: `/api`. JSON. Sucesso `{ data }`, erro `{ error: { code, message } }`.
 - `src/proxy.ts`: POST/PUT/PATCH/DELETE em `/api/*` com `Origin` de outro host → 403 `FORBIDDEN` (CSRF).
 - `next.config.ts`: CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS (prod).
 - Rate limit: login 10/15min por IP + 5/15min por e-mail; register 10/15min por IP (sucesso também conta).
+
+## Compartilhamento privado (E10)
+Token do link: query `t` (`/c/<slug>?t=<token>`). Todas as rotas públicas aceitam `?t=`:
+`/api/public/:slug?t=`, `/api/vcard/:slug?t=` (e `?item=<id>&t=`), `/api/qr/:slug?t=` (e `?pix=<id>&t=`).
+Cartão privado sem token válido e sem ser o dono logado → **404** `NOT_FOUND` (igual a slug inexistente).
+Acesso decidido em um lugar só: `getCardAccess(slug, token)` em `src/server/card-access.ts`.
+
+| Método | Rota | Body | Resposta |
+|---|---|---|---|
+| PUT | /api/profile/visibility 🔒 | `{ visibility: "public" \| "private" }` | `{ data: Profile }` |
+| GET | /api/share-links 🔒 | — | `{ data: ShareLinkView[] }` só ativos, mais novo primeiro |
+| POST | /api/share-links 🔒 | `{ duration: "1h"\|"24h"\|"7d"\|"30d", label? }` | 201 `{ data: ShareLinkView }`. 409 `CONFLICT` se já há 50 ativos |
+| DELETE | /api/share-links/:id 🔒 | — | `{ data: { ok: true } }`. 404 se não é do usuário |
+| POST | /api/share-links/view | `{ token }` (público, sem login) | `{ data: { ok: true } }` sempre; soma 1 em `view_count` se o token é válido |
+| GET | /api/share-links/:id/qr 🔒 | — | `image/svg+xml` QR da `url` do link, `no-store`. `?format=png` → PNG download. 404 se não é do usuário ou expirou |
+
+Cache: `/api/qr/:slug` só usa `public, max-age=3600` quando o cartão é público; privado → `private, no-store`.
+Validação: `shareLinkSchema` (`duration` enum, `label` 0–40 sem caracteres de controle) e `visibilitySchema` em `src/lib/validation.ts`.

@@ -5,6 +5,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { CONTACT_STYLE } from "@/components/contact-style";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { withToken } from "@/lib/share-link";
 import { BANK_ACCOUNT_TYPE_LABEL, formatPixKey, PIX_KEY_TYPE_INFO, type BankValue, type PixValue } from "@/lib/payment";
 
 function CardHeader({ type, title, subtitle }: { type: "pix" | "bank"; title: string; subtitle: string }) {
@@ -28,12 +29,14 @@ export function PixCard({
   title,
   pix,
   payload,
+  token,
 }: {
   slug: string;
   itemId: string;
   title: string;
   pix: PixValue;
   payload: string;
+  token: string | null;
 }) {
   const [showQr, setShowQr] = useState(false);
   const keyText = formatPixKey(pix);
@@ -64,7 +67,7 @@ export function PixCard({
         <div className="flex animate-fade-up flex-col items-center gap-2 pt-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`/api/qr/${slug}?pix=${encodeURIComponent(itemId)}`}
+            src={withToken(`/api/qr/${slug}?pix=${encodeURIComponent(itemId)}`, token)}
             alt="QR code Pix"
             width={512}
             height={512}

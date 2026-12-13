@@ -15,6 +15,7 @@
 | .ai/rag/chunks/next-redirect-notfound.md | redirect e notFound | redirect notFound next/navigation 404 not-found login guard dashboard layout useRouter push refresh |
 | .ai/rag/chunks/next-use-client.md | Server Component vs Client Component ("use client") | use client server component useState useEffect onClick hooks server-only import client boundary hydration |
 | .ai/rag/chunks/phone-normalization.md | Normalizar telefone (Brasil) | telefone phone normalizar dígitos DDI 55 DDD whatsapp formato e164 máscara formatar exibir |
+| .ai/rag/chunks/private-share-links.md | Cartão privado e links temporários com token | privado private visibility share link token expira validade expires_at t query getCardAccess withToken share_links revog |
 | .ai/rag/chunks/pwa-manifest-icons.md | Manifest PWA e ícones | pwa manifest manifest.ts webmanifest icons 192 512 maskable apple-touch-icon instalar standalone theme_color sharp |
 | .ai/rag/chunks/qrcode-lib.md | Gerar QR code com a lib qrcode | qrcode qr code svg png toString toBuffer toDataURL gerar imagem baixar download |
 | .ai/rag/chunks/service-worker.md | Service worker (public/sw.js) | service worker sw.js cache offline fetch install activate skipWaiting clients.claim network-first cache-first register |

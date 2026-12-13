@@ -1,4 +1,4 @@
-const CACHE = "vc-v2";
+const CACHE = "vc-v3";
 const PRECACHE = ["/offline.html", "/icons/icon-192.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
@@ -32,6 +32,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // Temporary share links: never cache, or the card would open offline after the link expires.
+  if (url.searchParams.has("t")) return;
   if (url.pathname.startsWith("/api/auth") || url.pathname.startsWith("/api/contacts") || url.pathname.startsWith("/api/profile")) return;
   // Private pages (e-mail, contacts) must never be stored in Cache Storage:
   // after logout another person on the same device could see them offline.

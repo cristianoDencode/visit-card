@@ -1,6 +1,6 @@
 # Progresso (gerado por task.mjs — não edite)
 
-Concluído: 47/47 (100%) | doing: 0 | blocked: 0 | backlog: 0
+Concluído: 60/60 (100%) | doing: 0 | blocked: 0 | backlog: 0
 
 ## doing
 
@@ -56,3 +56,16 @@ Concluído: 47/47 (100%) | doing: 0 | blocked: 0 | backlog: 0
 - T-803 Checklist de teste manual no celular  (depende: T-702)
 - T-901 Logout deve revogar JWT sessions (denylist in DB)  (depende: T-802)
 - T-902 Rate limit login/register (brute force)  (depende: T-802)
+- T-1001 Migration 003 + tipos + visibility no repositório de perfis
+- T-1002 lib share-link (token, validade, withToken) + getShareUrl  (depende: T-1001)
+- T-1003 Schemas zod shareLinkSchema e visibilitySchema  (depende: T-1002)
+- T-1004 Repositório share-links  (depende: T-1003)
+- T-1005 getCardAccess + /api/public com token  (depende: T-1004)
+- T-1006 /api/vcard e /api/qr com token  (depende: T-1005)
+- T-1007 API /api/share-links (GET, POST, DELETE)  (depende: T-1006)
+- T-1008 API QR do link + PUT /api/profile/visibility  (depende: T-1007)
+- T-1009 Página pública com token, tela "privado" e service worker  (depende: T-1008)
+- T-1010 SharePanel genérico + seletor Público/Privado  (depende: T-1009)
+- T-1011 ShareLinksPanel: gerar link e mostrar QR  (depende: T-1010)
+- T-1012 ShareLinksPanel: lista, acessos e revogar  (depende: T-1011)
+- T-1013 Smoke test do fluxo privado + README  (depende: T-1012)

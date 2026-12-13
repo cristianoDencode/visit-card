@@ -6,9 +6,10 @@ export const CONTACT_TYPE_IDS = [
 export type ContactType = (typeof CONTACT_TYPE_IDS)[number];
 
 export type User = { id: string; email: string; createdAt: string };
+export type ProfileVisibility = "public" | "private";
 export type Profile = {
   id: string; userId: string; slug: string;
-  displayName: string; headline: string;
+  displayName: string; headline: string; visibility: ProfileVisibility;
   createdAt: string; updatedAt: string;
 };
 export type ContactItem = {
@@ -19,3 +20,16 @@ export type PublicCard = {
   slug: string; displayName: string; headline: string;
   items: Array<Pick<ContactItem, "id" | "type" | "label" | "value">>;
 };
+
+export type ShareLink = {
+  id: string;
+  profileId: string;
+  token: string;
+  label: string;
+  createdAt: string;
+  expiresAt: string;
+  viewCount: number;
+  lastViewedAt: string | null;
+};
+
+export type ShareLinkView = ShareLink & { url: string };

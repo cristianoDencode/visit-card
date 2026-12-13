@@ -74,3 +74,25 @@ src/
 - `src/app/manifest.ts` (Next gera `/manifest.webmanifest`).
 - `public/sw.js` registrado por `src/components/RegisterSW.tsx` (só em produção).
 - Estratégia: network-first para páginas; cache-first para `/icons/*` e `/_next/static/*`; nunca cacheia `/api/auth/*`.
+
+## Cartão privado com links temporários (E10)
+```
+Dono: /dashboard/share
+   |-- "Quem pode ver": Público | Só com link  --> PUT /api/profile/visibility
+   |-- (privado) gerar link 1h/24h/7d/30d      --> POST /api/share-links  -> url /c/<slug>?t=<token>
+   |-- QR do link                              --> GET /api/share-links/:id/qr
+   |-- lista de links ativos + revogar         --> GET /api/share-links, DELETE /api/share-links/:id
+
+Visitante: /c/<slug>?t=<token>
+   -> getCardAccess(slug, token)  (src/server/card-access.ts)
+        not_found -> notFound()
+        denied    -> tela "Cartão privado ou link expirado" (sem nome, sem dados)
+        ok        -> cartão; links internos levam o token junto (withToken em src/lib/share-link.ts)
+                     via token -> <ShareViewBeacon> faz POST /api/share-links/view (conta 1 acesso)
+```
+- `getCardAccess` decide: público → ok; privado → token válido (tabela `share_links`) OU dono logado → ok; senão denied.
+- As 3 rotas públicas (`/api/public`, `/api/vcard`, `/api/qr`) e a página (inclusive `generateMetadata`) usam `getCardAccess`.
+  Nunca chame `getPublicCardBySlug` direto em rota pública.
+- O token só vai na query. `Referrer-Policy: strict-origin-when-cross-origin` impede que ele vaze para sites externos.
+- `public/sw.js` não guarda em cache páginas `/c/*` com `?t=` nem `/api/*` com `?t=` (senão o cartão abriria offline depois de expirar).
+- Limite conhecido: quem abriu o link pode salvar o vCard ou tirar print. A validade controla o ACESSO à página, não a cópia.

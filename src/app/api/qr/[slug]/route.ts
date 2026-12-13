@@ -3,24 +3,27 @@ import { fail } from "@/lib/http";
 import { getCardUrl } from "@/lib/app-url";
 import { parsePixValue } from "@/lib/payment";
 import { buildPixPayload } from "@/lib/pix";
-import { getPublicCardBySlug } from "@/server/repositories/profiles";
+import { getCardAccess } from "@/server/card-access";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
 // GET /api/qr/:slug            -> QR of the public card URL (SVG)
 // GET /api/qr/:slug?format=png -> same, PNG download
 // GET /api/qr/:slug?pix=<id>   -> QR of the Pix "copia e cola" of that item (SVG)
+// Private cards need ?t=<token> (or the owner's session), like every public route.
 export async function GET(request: Request, { params }: Ctx) {
   const { slug } = await params;
-
-  const card = await getPublicCardBySlug(slug);
-  if (!card) return fail(404, "NOT_FOUND", "Cartão não encontrado");
-
   const search = new URL(request.url).searchParams;
+
+  const access = await getCardAccess(slug, search.get("t"));
+  if (access.status !== "ok") return fail(404, "NOT_FOUND", "Cartão não encontrado");
+  const card = access.card;
+
   const pixId = search.get("pix");
 
   let text = getCardUrl(card.slug);
-  let cacheControl = "public, max-age=3600";
+  // Only a public card may be cached by shared caches.
+  let cacheControl = access.via === "public" ? "public, max-age=3600" : "private, no-store";
 
   if (pixId) {
     const item = card.items.find((entry) => entry.id === pixId && entry.type === "pix");
@@ -42,6 +45,7 @@ export async function GET(request: Request, { params }: Ctx) {
       headers: {
         "Content-Type": "image/png",
         "Content-Disposition": `attachment; filename="qr-${card.slug}.png"`,
+        "Cache-Control": cacheControl,
       },
     });
   }

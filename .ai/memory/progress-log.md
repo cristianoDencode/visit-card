@@ -94,3 +94,29 @@
 - 2026-12-12 20:31 DONE T-901 Logout deve revogar JWT sessions (denylist in DB)
 - 2026-12-12 22:37 START T-902 Rate limit login/register (brute force)
 - 2026-12-12 22:57 DONE T-902 Rate limit login/register (brute force)
+- 2026-12-13 01:45 START T-1001 Migration 003 + tipos + visibility no repositório de perfis
+- 2026-12-13 01:46 DONE T-1001 Migration 003 + tipos + visibility no repositório de perfis
+- 2026-12-13 01:46 START T-1002 lib share-link (token, validade, withToken) + getShareUrl
+- 2026-12-13 01:47 DONE T-1002 lib share-link (token, validade, withToken) + getShareUrl
+- 2026-12-13 01:47 START T-1003 Schemas zod shareLinkSchema e visibilitySchema
+- 2026-12-13 01:47 DONE T-1003 Schemas zod shareLinkSchema e visibilitySchema
+- 2026-12-13 01:47 START T-1004 Repositório share-links
+- 2026-12-13 01:47 DONE T-1004 Repositório share-links
+- 2026-12-13 01:47 START T-1005 getCardAccess + /api/public com token
+- 2026-12-13 01:48 DONE T-1005 getCardAccess + /api/public com token
+- 2026-12-13 01:48 START T-1006 /api/vcard e /api/qr com token
+- 2026-12-13 01:48 DONE T-1006 /api/vcard e /api/qr com token
+- 2026-12-13 01:48 START T-1007 API /api/share-links (GET, POST, DELETE)
+- 2026-12-13 01:49 DONE T-1007 API /api/share-links (GET, POST, DELETE)
+- 2026-12-13 01:49 START T-1008 API QR do link + PUT /api/profile/visibility
+- 2026-12-13 01:49 DONE T-1008 API QR do link + PUT /api/profile/visibility
+- 2026-12-13 01:49 START T-1009 Página pública com token, tela "privado" e service worker
+- 2026-12-13 01:51 DONE T-1009 Página pública com token, tela "privado" e service worker
+- 2026-12-13 01:51 START T-1010 SharePanel genérico + seletor Público/Privado
+- 2026-12-13 01:52 DONE T-1010 SharePanel genérico + seletor Público/Privado
+- 2026-12-13 01:52 START T-1011 ShareLinksPanel: gerar link e mostrar QR
+- 2026-12-13 01:53 DONE T-1011 ShareLinksPanel: gerar link e mostrar QR
+- 2026-12-13 01:53 START T-1012 ShareLinksPanel: lista, acessos e revogar
+- 2026-12-13 01:53 DONE T-1012 ShareLinksPanel: lista, acessos e revogar
+- 2026-12-13 01:53 START T-1013 Smoke test do fluxo privado + README
+- 2026-12-13 01:54 DONE T-1013 Smoke test do fluxo privado + README

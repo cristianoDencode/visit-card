@@ -9,3 +9,7 @@ export function getAppUrl(): string {
 export function getCardUrl(slug: string): string {
   return `${getAppUrl()}/c/${slug}`;
 }
+
+export function getShareUrl(slug: string, token: string): string {
+  return `${getCardUrl(slug)}?t=${encodeURIComponent(token)}`;
+}

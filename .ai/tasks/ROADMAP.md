@@ -110,3 +110,28 @@ T-001 → T-002 → T-003 ─┬→ T-101 → T-102 → T-103 ─┐
 | T-801 | Smoke test da API (scripts/smoke.mjs) | T-407, T-404 | coder | M |
 | T-802 | Revisão de segurança e qualidade | T-801, T-702 | reviewer | M |
 | T-803 | Checklist de teste manual no celular | T-702 | coder | S |
+
+## E10-private-share — Cartão privado com links temporários
+
+Desenho: `.ai/context/architecture.md` (seção E10), `.ai/context/data-model.md`, `.ai/context/api-contract.md`.
+
+```
+T-1001 → T-1002 → T-1003 → T-1004 → T-1005 → T-1006 → T-1007
+       → T-1008 → T-1009 → T-1010 → T-1011 → T-1012 → T-1013   (linear: uma por sessão)
+```
+
+| ID | Tarefa | Depende de | Agente | Est. |
+|---|---|---|---|---|
+| T-1001 | Migration 003 + tipos + visibility no repositório de perfis | — | coder | S |
+| T-1002 | lib share-link (token, validade, withToken) + getShareUrl | T-1001 | coder | S |
+| T-1003 | Schemas zod shareLinkSchema e visibilitySchema | T-1002 | coder | S |
+| T-1004 | Repositório share-links | T-1003 | coder | M |
+| T-1005 | getCardAccess + /api/public com token | T-1004 | coder | M |
+| T-1006 | /api/vcard e /api/qr com token | T-1005 | coder | M |
+| T-1007 | API /api/share-links (GET, POST, DELETE) | T-1006 | coder | M |
+| T-1008 | API QR do link + PUT /api/profile/visibility | T-1007 | coder | S |
+| T-1009 | Página pública com token, tela "privado" e SW | T-1008 | coder | M |
+| T-1010 | SharePanel genérico + seletor Público/Privado | T-1009 | coder | M |
+| T-1011 | ShareLinksPanel: gerar link e mostrar QR | T-1010 | coder | M |
+| T-1012 | ShareLinksPanel: lista, acessos e revogar | T-1011 | coder | M |
+| T-1013 | Smoke test do fluxo privado + README | T-1012 | coder | S |

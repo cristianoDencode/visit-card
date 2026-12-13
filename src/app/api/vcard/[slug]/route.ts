@@ -1,28 +1,34 @@
 import { fail } from "@/lib/http";
-import { getCardUrl } from "@/lib/app-url";
+import { getCardUrl, getShareUrl } from "@/lib/app-url";
 import { buildVCard } from "@/lib/vcard";
-import { getPublicCardBySlug } from "@/server/repositories/profiles";
+import { getCardAccess } from "@/server/card-access";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
 export async function GET(request: Request, { params }: Ctx) {
   const { slug } = await params;
+  const search = new URL(request.url).searchParams;
+  const token = search.get("t");
 
-  const card = await getPublicCardBySlug(slug);
-  if (!card) return fail(404, "NOT_FOUND", "Cartão não encontrado");
+  const access = await getCardAccess(slug, token);
+  if (access.status !== "ok") return fail(404, "NOT_FOUND", "Cartão não encontrado");
+  const card = access.card;
 
-  const itemId = new URL(request.url).searchParams.get("item");
+  const itemId = search.get("item");
   let items = card.items;
   if (itemId) {
     items = card.items.filter((item) => item.id === itemId);
     if (items.length === 0) return fail(404, "NOT_FOUND", "Contato não encontrado");
   }
 
+  const cardUrl =
+    access.via === "token" && token ? getShareUrl(card.slug, token) : getCardUrl(card.slug);
+
   const vcf = buildVCard({
     displayName: card.displayName,
     headline: card.headline,
     items,
-    cardUrl: itemId ? undefined : getCardUrl(card.slug),
+    cardUrl: itemId ? undefined : cardUrl,
   });
 
   return new Response(vcf, {

@@ -3,6 +3,7 @@ import { CONTACT_TYPE_IDS } from "./types";
 import { SLUG_REGEX } from "./slug";
 import { checkContactValue } from "./contact-types";
 import { hasControlChars } from "./payment";
+import { SHARE_DURATION_IDS } from "./share-link";
 
 const email = z.string().trim().toLowerCase().email("E-mail inválido").max(254);
 const password = z.string().min(8, "A senha precisa de pelo menos 8 caracteres").max(72, "Senha muito longa");
@@ -56,6 +57,19 @@ export const contactSchema = z
 
 export const reorderSchema = z.object({ ids: z.array(z.string().min(1)).min(1).max(100) });
 
+export const shareLinkSchema = z.object({
+  duration: z.enum(SHARE_DURATION_IDS),
+  label: z
+    .string()
+    .trim()
+    .max(40, "Apelido: máximo de 40 caracteres")
+    .refine(noControlChars, "Caracteres inválidos")
+    .default(""),
+});
+
+export const visibilitySchema = z.object({ visibility: z.enum(["public", "private"]) });
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type ProfileInput = z.infer<typeof profileSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;
+export type ShareLinkInput = z.infer<typeof shareLinkSchema>;

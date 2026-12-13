@@ -2,7 +2,7 @@ import "server-only";
 import type { Row } from "@libsql/client";
 import { getDb } from "@/server/db";
 import { listContactItems } from "./contact-items";
-import type { Profile, PublicCard } from "@/lib/types";
+import type { Profile, ProfileVisibility, PublicCard } from "@/lib/types";
 
 function mapProfile(row: Row): Profile {
   return {
@@ -11,6 +11,7 @@ function mapProfile(row: Row): Profile {
     slug: String(row.slug),
     displayName: String(row.display_name),
     headline: String(row.headline),
+    visibility: row.visibility === "private" ? "private" : "public",
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
   };
@@ -28,6 +29,7 @@ export async function createProfile(
     slug,
     displayName,
     headline: "",
+    visibility: "public",
     createdAt: now,
     updatedAt: now,
   };
@@ -100,4 +102,18 @@ export async function getPublicCardBySlug(slug: string): Promise<PublicCard | nu
     headline: profile.headline,
     items: items.map(({ id, type, label, value }) => ({ id, type, label, value })),
   };
+}
+
+export async function setProfileVisibility(
+  profileId: string,
+  visibility: ProfileVisibility,
+): Promise<Profile | null> {
+  const rs = await getDb().execute({
+    sql: "UPDATE profiles SET visibility = ?, updated_at = ? WHERE id = ?",
+    args: [visibility, new Date().toISOString(), profileId],
+  });
+  if (rs.rowsAffected === 0) return null;
+  const found = await getDb().execute({ sql: "SELECT * FROM profiles WHERE id = ?", args: [profileId] });
+  const row = found.rows[0];
+  return row ? mapProfile(row) : null;
 }

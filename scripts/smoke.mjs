@@ -143,6 +143,50 @@ check(
     page.headers.get("x-content-type-options") === "nosniff",
 );
 
+// 23-28. Cartão privado com links temporários
+const owner = cookie;
+
+// 23. privado: sem token -> 404
+const priv = await call("PUT", "/api/profile/visibility", { visibility: "private" });
+cookie = "";
+const privPub = await call("GET", `/api/public/${slug}`);
+cookie = owner;
+check("23. privado sem token -> 404", priv.status === 200 && privPub.status === 404);
+
+// 24. criar link 1h -> 201 com ?t=
+const link = await call("POST", "/api/share-links", { duration: "1h", label: "smoke" });
+const token = link.data?.data?.token ?? "";
+check("24. POST share-link -> 201 + url com ?t=", link.status === 201 && (link.data?.data?.url ?? "").includes(`?t=${token}`));
+
+// 25. visitante com token: public 200, vcard 200, qr 200
+cookie = "";
+const withTok = await call("GET", `/api/public/${slug}?t=${token}`);
+const vcardTok = await call("GET", `/api/vcard/${slug}?t=${token}`);
+const qrTok = await call("GET", `/api/qr/${slug}?t=${token}`);
+cookie = owner;
+check(
+  "25. com token -> public 200 + vcard 200 + qr 200",
+  withTok.status === 200 && vcardTok.status === 200 && qrTok.status === 200,
+);
+
+// 26. duração inválida -> 400
+const badLink = await call("POST", "/api/share-links", { duration: "2h" });
+check("26. duration inválida -> 400", badLink.status === 400);
+
+// 27. revogar -> token deixa de funcionar
+const revoke = await call("DELETE", `/api/share-links/${link.data?.data?.id}`);
+cookie = "";
+const afterRevoke = await call("GET", `/api/public/${slug}?t=${token}`);
+cookie = owner;
+check("27. revogado -> 404", revoke.status === 200 && afterRevoke.status === 404);
+
+// 28. volta para público
+const pubAgain = await call("PUT", "/api/profile/visibility", { visibility: "public" });
+cookie = "";
+const openAgain = await call("GET", `/api/public/${slug}`);
+cookie = owner;
+check("28. público de novo -> 200", pubAgain.status === 200 && openAgain.status === 200);
+
 // 14. logout -> 200; me -> 401
 const out = await call("POST", "/api/auth/logout");
 const meAfter = await call("GET", "/api/auth/me");

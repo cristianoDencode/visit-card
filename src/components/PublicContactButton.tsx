@@ -3,13 +3,14 @@ import { describeContact } from "@/lib/contact-display";
 import { CONTACT_STYLE } from "@/components/contact-style";
 import { Icon } from "@/components/ui/Icon";
 import type { PublicCard } from "@/lib/types";
+import { withToken } from "@/lib/share-link";
 
-type Props = { slug: string; item: PublicCard["items"][number] };
+type Props = { slug: string; item: PublicCard["items"][number]; token: string | null };
 
 const rowClassName =
   "group flex min-h-16 w-full min-w-0 items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-card transition-[transform,border-color] hover:border-primary/40 active:scale-[.98]";
 
-export function PublicContactButton({ slug, item }: Props) {
+export function PublicContactButton({ slug, item, token }: Props) {
   const info = getContactTypeInfo(item.type);
   const style = CONTACT_STYLE[item.type];
   const { title, subtitle } = describeContact(item);
@@ -39,7 +40,7 @@ export function PublicContactButton({ slug, item }: Props) {
           {content}
         </a>
         <a
-          href={`/api/vcard/${slug}?item=${encodeURIComponent(item.id)}`}
+          href={withToken(`/api/vcard/${slug}?item=${encodeURIComponent(item.id)}`, token)}
           aria-label={`Salvar ${subtitle} na agenda`}
           title="Salvar na agenda"
           className="grid w-14 shrink-0 place-items-center rounded-2xl border border-border bg-surface text-muted shadow-card transition-colors hover:text-primary active:scale-95"

@@ -1,5 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { contactSchema, loginSchema, profileSchema, registerSchema, reorderSchema } from "./validation";
+import {
+  contactSchema,
+  loginSchema,
+  profileSchema,
+  registerSchema,
+  reorderSchema,
+  shareLinkSchema,
+  visibilitySchema,
+} from "./validation";
 
 describe("registerSchema", () => {
   it("trims and lowercases the email and display name", () => {
@@ -119,5 +127,26 @@ describe("reorderSchema", () => {
     const parsed = reorderSchema.safeParse({ ids: ["c1", "c2"] });
     expect(parsed.success).toBe(true);
     expect(parsed.data?.ids).toEqual(["c1", "c2"]);
+  });
+});
+
+describe("shareLinkSchema", () => {
+  it("accepts a known duration and defaults the label", () => {
+    const parsed = shareLinkSchema.safeParse({ duration: "24h" });
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.label).toBe("");
+  });
+
+  it("rejects unknown durations, control chars and long labels", () => {
+    expect(shareLinkSchema.safeParse({ duration: "2h" }).success).toBe(false);
+    expect(shareLinkSchema.safeParse({ duration: "1h", label: "a\nb" }).success).toBe(false);
+    expect(shareLinkSchema.safeParse({ duration: "1h", label: "a".repeat(41) }).success).toBe(false);
+  });
+});
+
+describe("visibilitySchema", () => {
+  it("accepts public/private only", () => {
+    expect(visibilitySchema.safeParse({ visibility: "private" }).success).toBe(true);
+    expect(visibilitySchema.safeParse({ visibility: "secret" }).success).toBe(false);
   });
 });

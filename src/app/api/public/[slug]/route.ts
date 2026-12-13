@@ -1,13 +1,14 @@
 import { fail, ok } from "@/lib/http";
-import { getPublicCardBySlug } from "@/server/repositories/profiles";
+import { getCardAccess } from "@/server/card-access";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
-export async function GET(_request: Request, { params }: Ctx) {
+export async function GET(request: Request, { params }: Ctx) {
   const { slug } = await params;
+  const token = new URL(request.url).searchParams.get("t");
 
-  const card = await getPublicCardBySlug(slug);
-  if (!card) return fail(404, "NOT_FOUND", "Cartão não encontrado");
+  const access = await getCardAccess(slug, token);
+  if (access.status !== "ok") return fail(404, "NOT_FOUND", "Cartão não encontrado");
 
-  return ok(card);
+  return ok(access.card);
 }

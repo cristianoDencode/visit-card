@@ -4,6 +4,20 @@ Cartão de visita digital with a QR code. cada user creates a card with a profil
 
 The page `/p/<slug>` shows the card with a QR code, and the "Share" button exports the data as a `.vcf` file.
 
+## Cartão privado (links temporários)
+
+Em **Compartilhar → Quem pode ver** o dono escolhe:
+
+- **Público** (padrão): `/c/<slug>` e o QR fixo abrem para qualquer pessoa.
+- **Só com link**: `/c/<slug>` sem token mostra "Cartão privado". O dono gera links `/c/<slug>?t=<token>`
+  com validade de 1h, 24h, 7 dias ou 30 dias (com apelido opcional, ex.: "Feira de março"), cada um com seu QR.
+  A lista de links ativos mostra quantas vezes cada um foi aberto e permite **revogar** na hora.
+  O dono logado sempre vê o próprio cartão sem token.
+
+Limite: a validade controla o acesso à página. Quem abriu pode salvar o contato (.vcf) ou tirar print.
+O contador de acessos é feito pelo navegador (robôs de prévia do WhatsApp/Telegram não contam) e não guarda
+nenhum dado do visitante.
+
 ## Rodar local
 
 1. `npm install` (install dependencies)
@@ -50,7 +64,8 @@ turso db show visit-card --url      # gives libsql://<name>-<org>.turso.io
 turso db tokens create visit-card   # gives the auth token
 ```
 
-**2. Rodar migrations in Turso.**
+**2. Rodar migrations in Turso.** Rode de novo a cada deploy que traz migration nova
+(ex.: `003_share_links.sql`, do cartão privado): sem ela, as rotas do cartão quebram.
 
 bash:
 

@@ -70,3 +70,43 @@ export type PublicCard = {
   - bank: `{"bank","agency","account","accountType":"checking|savings|payment","holder"}`. Sem CPF/CNPJ do titular.
   - Não entram no vCard. QR Pix (BR Code estático) em `src/lib/pix.ts`.
 - Nenhum valor/label/nome aceita caracteres de controle (evita injeção de linha no vCard).
+
+## Compartilhamento privado (E10 — links com validade)
+Migration `db/migrations/003_share_links.sql`:
+```sql
+ALTER TABLE profiles ADD COLUMN visibility TEXT NOT NULL DEFAULT 'public';
+
+CREATE TABLE IF NOT EXISTS share_links (
+  id             TEXT PRIMARY KEY,
+  profile_id     TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  token          TEXT NOT NULL UNIQUE,
+  label          TEXT NOT NULL DEFAULT '',
+  created_at     TEXT NOT NULL,
+  expires_at     TEXT NOT NULL,
+  view_count     INTEGER NOT NULL DEFAULT 0,
+  last_viewed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_share_links_profile ON share_links(profile_id, expires_at);
+```
+
+Tipos (em `src/lib/types.ts`):
+```ts
+export type ProfileVisibility = "public" | "private";
+// Profile ganha: visibility: ProfileVisibility;
+export type ShareLink = {
+  id: string; profileId: string; token: string; label: string;
+  createdAt: string; expiresAt: string; viewCount: number; lastViewedAt: string | null;
+};
+export type ShareLinkView = ShareLink & { url: string }; // url = getShareUrl(slug, token)
+```
+
+Regras:
+- `visibility = 'public'` (padrão): `/c/<slug>` abre para qualquer pessoa (comportamento antigo).
+- `visibility = 'private'`: o cartão só abre com `?t=<token>` válido, ou para o próprio dono logado (preview).
+- Token: 16 bytes aleatórios em base64url = 22 chars `[A-Za-z0-9_-]` (`generateShareToken` em `src/lib/share-link.ts`).
+  Guardado em texto puro: só dá acesso de leitura ao cartão, que está no mesmo banco.
+- Link ativo = `expires_at > agora` (datas ISO UTC: comparar strings funciona). Validades: `1h`, `24h`, `7d`, `30d`.
+- Revogar = `DELETE` da linha. Links expirados do perfil são apagados ao criar um novo.
+- Máximo de 50 links ativos por perfil (`MAX_ACTIVE_SHARE_LINKS`).
+- `view_count`/`last_viewed_at`: contados pelo NAVEGADOR (`ShareViewBeacon` → `POST /api/share-links/view`), não no render da página:
+  robôs de prévia (WhatsApp/Telegram) não rodam JS e o render pode acontecer 2x. Nenhum dado do visitante é guardado (sem IP, sem user-agent).

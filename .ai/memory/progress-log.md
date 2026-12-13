@@ -120,3 +120,5 @@
 - 2026-12-13 01:53 DONE T-1012 ShareLinksPanel: lista, acessos e revogar
 - 2026-12-13 01:53 START T-1013 Smoke test do fluxo privado + README
 - 2026-12-13 01:54 DONE T-1013 Smoke test do fluxo privado + README
+- 2026-12-13 02:19 START T-1014 Link temporário "Sem prazo" (link fixo com hash)
+- 2026-12-13 02:20 DONE T-1014 Link temporário "Sem prazo" (link fixo com hash)

@@ -10,7 +10,7 @@ Em **Compartilhar → Quem pode ver** o dono escolhe:
 
 - **Público** (padrão): `/c/<slug>` e o QR fixo abrem para qualquer pessoa.
 - **Só com link**: `/c/<slug>` sem token mostra "Cartão privado". O dono gera links `/c/<slug>?t=<token>`
-  com validade de 1h, 24h, 7 dias ou 30 dias (com apelido opcional, ex.: "Feira de março"), cada um com seu QR.
+  com validade de 1h, 24h, 7 dias, 30 dias ou **sem prazo** (link fixo com hash, bom para QR impresso) (com apelido opcional, ex.: "Feira de março"), cada um com seu QR.
   A lista de links ativos mostra quantas vezes cada um foi aberto e permite **revogar** na hora.
   O dono logado sempre vê o próprio cartão sem token.
 

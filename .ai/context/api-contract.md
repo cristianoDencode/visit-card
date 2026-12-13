@@ -57,7 +57,7 @@ Acesso decidido em um lugar só: `getCardAccess(slug, token)` em `src/server/car
 |---|---|---|---|
 | PUT | /api/profile/visibility 🔒 | `{ visibility: "public" \| "private" }` | `{ data: Profile }` |
 | GET | /api/share-links 🔒 | — | `{ data: ShareLinkView[] }` só ativos, mais novo primeiro |
-| POST | /api/share-links 🔒 | `{ duration: "1h"\|"24h"\|"7d"\|"30d", label? }` | 201 `{ data: ShareLinkView }`. 409 `CONFLICT` se já há 50 ativos |
+| POST | /api/share-links 🔒 | `{ duration: "1h"\|"24h"\|"7d"\|"30d"\|"never", label? }` | 201 `{ data: ShareLinkView }`. 409 `CONFLICT` se já há 50 ativos |
 | DELETE | /api/share-links/:id 🔒 | — | `{ data: { ok: true } }`. 404 se não é do usuário |
 | POST | /api/share-links/view | `{ token }` (público, sem login) | `{ data: { ok: true } }` sempre; soma 1 em `view_count` se o token é válido |
 | GET | /api/share-links/:id/qr 🔒 | — | `image/svg+xml` QR da `url` do link, `no-store`. `?format=png` → PNG download. 404 se não é do usuário ou expirou |

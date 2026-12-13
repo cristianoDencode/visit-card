@@ -135,3 +135,4 @@ T-1001 → T-1002 → T-1003 → T-1004 → T-1005 → T-1006 → T-1007
 | T-1011 | ShareLinksPanel: gerar link e mostrar QR | T-1010 | coder | M |
 | T-1012 | ShareLinksPanel: lista, acessos e revogar | T-1011 | coder | M |
 | T-1013 | Smoke test do fluxo privado + README | T-1012 | coder | S |
+| T-1014 | Validade "Sem prazo" (link fixo com hash) | T-1013 | coder | S |

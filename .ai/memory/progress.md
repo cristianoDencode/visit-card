@@ -1,6 +1,6 @@
 # Progresso (gerado por task.mjs — não edite)
 
-Concluído: 60/60 (100%) | doing: 0 | blocked: 0 | backlog: 0
+Concluído: 61/61 (100%) | doing: 0 | blocked: 0 | backlog: 0
 
 ## doing
 
@@ -69,3 +69,4 @@ Concluído: 60/60 (100%) | doing: 0 | blocked: 0 | backlog: 0
 - T-1011 ShareLinksPanel: gerar link e mostrar QR  (depende: T-1010)
 - T-1012 ShareLinksPanel: lista, acessos e revogar  (depende: T-1011)
 - T-1013 Smoke test do fluxo privado + README  (depende: T-1012)
+- T-1014 Link temporário "Sem prazo" (link fixo com hash)  (depende: T-1013)

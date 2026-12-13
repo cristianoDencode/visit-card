@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   SHARE_TOKEN_REGEX,
+  NEVER_EXPIRES_AT,
   computeExpiresAt,
+  describeExpiry,
   formatExpiresAt,
   generateShareToken,
   isShareLinkActive,
@@ -21,6 +23,13 @@ describe("share-link", () => {
     const now = new Date("2026-01-01T00:00:00.000Z");
     expect(computeExpiresAt("1h", now)).toBe("2026-01-01T01:00:00.000Z");
     expect(computeExpiresAt("30d", now)).toBe("2026-01-31T00:00:00.000Z");
+    expect(computeExpiresAt("never", now)).toBe(NEVER_EXPIRES_AT);
+    expect(isShareLinkActive(NEVER_EXPIRES_AT, now)).toBe(true);
+  });
+
+  it("describeExpiry shows 'Sem prazo' or the date", () => {
+    expect(describeExpiry(NEVER_EXPIRES_AT)).toBe("Sem prazo");
+    expect(describeExpiry("2026-12-12T17:30:00.000Z")).toContain("Válido até 12/12/2026");
   });
 
   it("isShareLinkActive compares with now", () => {

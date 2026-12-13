@@ -105,7 +105,7 @@ Regras:
 - `visibility = 'private'`: o cartão só abre com `?t=<token>` válido, ou para o próprio dono logado (preview).
 - Token: 16 bytes aleatórios em base64url = 22 chars `[A-Za-z0-9_-]` (`generateShareToken` em `src/lib/share-link.ts`).
   Guardado em texto puro: só dá acesso de leitura ao cartão, que está no mesmo banco.
-- Link ativo = `expires_at > agora` (datas ISO UTC: comparar strings funciona). Validades: `1h`, `24h`, `7d`, `30d`.
+- Link ativo = `expires_at > agora` (datas ISO UTC: comparar strings funciona). Validades: `1h`, `24h`, `7d`, `30d`, `never` ("Sem prazo": `expires_at = NEVER_EXPIRES_AT = 9999-12-31T23:59:59.999Z`).
 - Revogar = `DELETE` da linha. Links expirados do perfil são apagados ao criar um novo.
 - Máximo de 50 links ativos por perfil (`MAX_ACTIVE_SHARE_LINKS`).
 - `view_count`/`last_viewed_at`: contados pelo NAVEGADOR (`ShareViewBeacon` → `POST /api/share-links/view`), não no render da página:

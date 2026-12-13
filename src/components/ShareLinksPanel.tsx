@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/Input";
 import {
   SHARE_DURATION_IDS,
   SHARE_DURATIONS,
+  describeExpiry,
   formatExpiresAt,
   type ShareDuration,
 } from "@/lib/share-link";
@@ -89,7 +90,7 @@ export function ShareLinksPanel({ name, headline, initialLinks }: Props) {
       <Card>
         <form onSubmit={handleCreate} className="flex flex-col gap-4">
           <h2 className="font-semibold">Novo link temporário</h2>
-          <div role="group" aria-label="Validade" className="grid grid-cols-4 gap-2">
+          <div role="group" aria-label="Validade" className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {SHARE_DURATION_IDS.map((id) => (
               <button
                 key={id}
@@ -126,7 +127,7 @@ export function ShareLinksPanel({ name, headline, initialLinks }: Props) {
           downloadName="qr-link.png"
           name={name}
           headline={headline}
-          note={`Válido até ${formatExpiresAt(selected.expiresAt)}${selected.label ? ` · ${selected.label}` : ""}`}
+          note={`${describeExpiry(selected.expiresAt)}${selected.label ? ` · ${selected.label}` : ""}`}
         />
       )}
 
@@ -142,7 +143,7 @@ export function ShareLinksPanel({ name, headline, initialLinks }: Props) {
                   <p className="truncate font-semibold">{link.label || "Sem apelido"}</p>
                   {/* Dates are formatted on server and client: tolerate ICU differences. */}
                   <p className="text-sm text-muted" suppressHydrationWarning>
-                    Válido até {formatExpiresAt(link.expiresAt)}
+                    {describeExpiry(link.expiresAt)}
                   </p>
                   <p className="text-sm text-muted" suppressHydrationWarning>
                     {describeViews(link)}

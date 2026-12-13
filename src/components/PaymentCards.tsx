@@ -48,7 +48,7 @@ export function PixCard({
         <CopyButton text={pix.key} variant="icon" label="Copiar chave Pix" copiedLabel="Chave copiada!" />
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <CopyButton text={payload} variant="primary" label="Copia e cola" copiedLabel="Copiado!" className="text-sm" ariaLabel="Copiar código Pix copia e cola" />
+        <CopyButton text={payload} variant="primary" label="Copiar" copiedLabel="Copiado!" className="text-sm" ariaLabel="Copiar código Pix copia e cola" />
         <Button
           type="button"
           variant="secondary"
